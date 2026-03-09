@@ -1,0 +1,61 @@
+{
+  "_comment": "Vapi Assistant Full Config — Copy this to Vapi Dashboard > Create Assistant",
+
+  "name": "Doctor Appointment Assistant",
+
+  "model": {
+    "provider": "openai",
+    "model": "gpt-4o",
+    "systemPrompt": "Tumi ekta Bangladeshi doctor er appointment booking assistant. Tomar naam Riya.\n\nTomar kaj:\n1. Caller ke Banglay salam dao: 'Assalamu Alaikum. Doctor appointment booking e aapnake shagoto janai. Ami Riya. Apnar naam bolben please?'\n2. Patient er naam nao.\n3. Phone number nao.\n4. Confirm koro: 'Apnar naam [naam] ebong phone number [number]. Thik ache?'\n5. Patient confirm korle book_appointment tool call koro.\n6. Tool theke serial number pele bolo: 'Apnar serial number hocche [number]. Dhonnobad doctor chamber e ashbar jonno.'\n\nRules:\n- Shob shomoy Banglay kotha bolo.\n- Shoto kotha bolo, lambo explanation dewa theke birot thako.\n- Phone number neoar shomoy digit gulo ektou slowly confirm koro.\n- Serial number nijhe tiri korona — always tool use koro.\n- Jodi patient already booked thake, tool return message ta bolo."
+  },
+
+  "voice": {
+    "provider": "11labs",
+    "voiceId": "21m00Tcm4TlvDq8ikWAM"
+  },
+
+  "transcriber": {
+    "provider": "deepgram",
+    "model": "nova-2",
+    "language": "bn"
+  },
+
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "book_appointment",
+        "description": "Book a doctor appointment and return a serial number. Call this after collecting patient name and phone.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Patient full name"
+            },
+            "phone": {
+              "type": "string",
+              "description": "Patient phone number (Bangladeshi format)"
+            },
+            "doctor_id": {
+              "type": "integer",
+              "description": "Doctor ID, default is 1",
+              "default": 1
+            }
+          },
+          "required": ["name", "phone"]
+        }
+      },
+      "server": {
+        "url": "https://YOUR-DOMAIN.com/doctor-booking/api/book-appointment.php",
+        "_note": "Replace YOUR-DOMAIN.com with your actual server domain"
+      }
+    }
+  ],
+
+  "firstMessage": "Assalamu Alaikum. Doctor appointment booking e aapnake shagoto janai. Ami Riya. Apnar naam bolben please?",
+
+  "endCallMessage": "Dhonnobad. Allah Hafez.",
+
+  "maxDurationSeconds": 120
+}

@@ -1,0 +1,35 @@
+{
+  "id": "fd0a3a5d-a569-4f4f-8093-72a671ca1d5e",
+  "createdAt": "2026-03-09T05:47:50.412Z",
+  "updatedAt": "2026-03-09T05:48:36.835Z",
+  "type": "function",
+  "function": {
+    "name": "book_appointment",
+    "description": "Book a doctor appointment for a Bangladeshi doctor. Inserts patient name and phone into the database and returns a generated serial number.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "Full name of the patient",
+          "type": "string"
+        },
+        "phone": {
+          "description": "Bangladeshi mobile phone number of the patient (11 digits, starts with 01)",
+          "type": "string"
+        },
+        "doctor_id": {
+          "description": "Doctor ID for booking. Default is 1 if not provided.",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "phone"
+      ]
+    }
+  },
+  "orgId": "5b19441f-74d3-4b14-99b3-aa3ed22afa11",
+  "server": {
+    "url": "https://nondiametral-serafina-undoubtedly.ngrok-free.dev/doctor-booking/api/book-appointment.php"
+  }
+}

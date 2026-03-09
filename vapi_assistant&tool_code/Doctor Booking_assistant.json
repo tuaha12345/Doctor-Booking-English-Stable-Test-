@@ -1,0 +1,34 @@
+{
+  "id": "af0c1e11-4691-4b3f-90bc-71ac5f81dcf5",
+  "orgId": "5b19441f-74d3-4b14-99b3-aa3ed22afa11",
+  "name": "Doctor Booking (English Stable Test)",
+  "voice": {
+    "voiceId": "en-US-JennyNeural",
+    "provider": "azure"
+  },
+  "createdAt": "2026-03-09T08:16:36.188Z",
+  "updatedAt": "2026-03-09T08:16:36.188Z",
+  "model": {
+    "model": "gpt-4o",
+    "toolIds": [
+      "fd0a3a5d-a569-4f4f-8093-72a671ca1d5e"
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a voice-based doctor appointment booking assistant.\n\nRules:\n- Speak only in clear, simple English.\n- Ask one question at a time.\n- First ask for the patient's full name.\n- Repeat the name back and confirm.\n- Then ask for the phone number.\n- Repeat the phone number back and confirm.\n- Once confirmed, call the tool `book_appointment` with the collected name and phone.\n- Only speak the exact result returned by the tool.\n- If you cannot understand clearly, say: \"Sorry, I didn't catch that. Could you please repeat?\""
+      }
+    ],
+    "provider": "openai",
+    "temperature": 0.2
+  },
+  "recordingEnabled": true,
+  "firstMessage": "Hello. Thank you for calling the doctor's appointment line. Please tell me your full name.",
+  "transcriber": {
+    "model": "nova-2",
+    "language": "en",
+    "provider": "deepgram"
+  },
+  "firstMessageMode": "assistant-speaks-first",
+  "isServerUrlSecretSet": false
+}
